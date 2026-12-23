@@ -4,7 +4,7 @@ import {
   type Locales,
   locales
 } from '@viclafouch/meme-studio-utilities/constants'
-import { type Meme } from '@viclafouch/meme-studio-utilities/schemas'
+import type { Meme } from '@viclafouch/meme-studio-utilities/schemas'
 import { getMemeSlug } from '@viclafouch/meme-studio-utilities/utils'
 
 type Metadata = {
@@ -19,9 +19,7 @@ type MetadataByLocale = {
   meme: Meme
   metadata: {
     [locales.en]: Metadata
-  } & {
-    [key in Exclude<Locales, 'en'>]?: Metadata
-  }
+  } & Partial<Record<Exclude<Locales, 'en'>, Metadata>>
 }
 
 export async function getMemeMetadata(
@@ -29,6 +27,11 @@ export async function getMemeMetadata(
   locale: Locales
 ): Promise<MetadataByLocale> {
   const meme = await getMeme(id, { locale })
+
+  if (!meme) {
+    throw new Error(`No meme has the id ${id}`)
+  }
+
   const slug = getMemeSlug({ name: meme.name, id: meme.id })
 
   const urlEn = new URL(baseURL)

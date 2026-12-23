@@ -1,7 +1,7 @@
 import React from 'react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import CreatePage from 'modules/Studio'
 import type { PagePropsWithLocaleParams } from '@i18n/config'
+import { StudioPage } from '@modules/studio'
 
 type PageProps = PagePropsWithLocaleParams
 
@@ -19,7 +19,7 @@ const Page = async ({ params }: PageProps) => {
   const { locale } = await params
   setRequestLocale(locale)
 
-  return <CreatePage />
+  return <StudioPage />
 }
 
 export default Page

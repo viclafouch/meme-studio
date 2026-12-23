@@ -2,7 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { PagePropsWithLocaleParams } from '@i18n/config'
-import HomePage from '../../modules/HomePage'
+import { HomePage } from '@modules/home-page'
 
 export async function generateMetadata({
   params

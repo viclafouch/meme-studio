@@ -2,13 +2,16 @@
   "name": "meme-studio",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev -p 8080",
     "prepare": "panda codegen",
     "build": "next build",
     "start": "next start -p 8080",
-    "lint": "tsc --noEmit && eslint",
-    "lint:fix": "npm run lint -- --fix"
+    "lint": "tsc --noEmit && oxlint",
+    "lint:fix": "oxlint --fix && oxfmt",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.2.0",
@@ -35,12 +38,15 @@
   },
   "devDependencies": {
     "@pandacss/dev": "^1.9.1",
+    "@tanstack/eslint-plugin-query": "^5.108.9",
+    "@total-typescript/ts-reset": "^0.6.1",
     "@types/node": "25.5.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@viclafouch/eslint-config-viclafouch": "5.3.0",
-    "eslint": "9.39.4",
-    "prettier": "3.8.1",
+    "@viclafouch/oxc-config": "^3.0.0",
+    "oxfmt": "~0.78.0",
+    "oxlint": "~1.93.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "typescript": "5.9.3"
   }
 }

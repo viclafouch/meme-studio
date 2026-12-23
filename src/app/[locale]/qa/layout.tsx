@@ -1,10 +1,14 @@
 import React from 'react'
-import Footer from '@components/Footer'
-import Header from '@components/Header'
-import LocaleSelector from '@components/LocaleSelector'
+import { Footer } from '@components/footer'
+import { Header } from '@components/header'
+import { LocaleSelector } from '@components/locale-selector'
 import { css } from '@styled-system/css'
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
+type LayoutProps = {
+  children: React.ReactNode
+}
+
+const Layout = ({ children }: LayoutProps) => {
   return (
     <>
       <Header actions={<LocaleSelector />} />

@@ -1,20 +1,27 @@
+import { hasLocale } from 'next-intl'
 import { getRequestConfig } from 'next-intl/server'
 import { routing } from './navigation'
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  let locale = await requestLocale
-
-  if (
-    !locale ||
-    !routing.locales.includes(locale as (typeof routing.locales)[number])
-  ) {
-    locale = routing.defaultLocale
+const loadMessagesByLocale = {
+  en: () => {
+    return import('./locales/en')
+  },
+  fr: () => {
+    return import('./locales/fr')
   }
+}
 
-  const messages = await import(`./locales/${locale}/index.ts`)
+// oxlint-disable-next-line import/no-default-export -- next-intl loads the request config through the default export
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requestedLocale = await requestLocale
+  const locale = hasLocale(routing.locales, requestedLocale)
+    ? requestedLocale
+    : routing.defaultLocale
+
+  const { messages } = await loadMessagesByLocale[locale]()
 
   return {
-    messages: messages.default,
+    messages,
     timeZone: 'Europe/Vienna',
     now: new Date(),
     locale

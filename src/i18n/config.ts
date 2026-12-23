@@ -1,4 +1,4 @@
-import { type Pathnames } from 'next-intl/routing'
+import type { Pathnames } from 'next-intl/routing'
 import {
   type Locales,
   locales
@@ -9,8 +9,8 @@ export const defaultLocale = locales.en
 export const localesArray = Object.values(locales)
 
 export type PagePropsWithLocaleParams<
-  T extends object = Record<string, never>
-> = T & {
+  TProps extends object = Record<string, never>
+> = TProps & {
   params: Promise<{
     locale: Locales
   }>
@@ -40,5 +40,4 @@ export const pathnames = {
   }
 } satisfies Pathnames<typeof localesArray>
 
-// Use the default: `always`
 export const localePrefix = undefined

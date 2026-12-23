@@ -3,25 +3,29 @@ import type { Metadata } from 'next'
 import { Alata } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
-import QueryProvider from 'queries/QueryProvider'
-import ToastContainer from '@components/NotificationProvider'
-import PromoBanner from '@components/PromoBanner'
-import { type PagePropsWithLocaleParams } from '@i18n/config'
+import { ToastContainer } from '@components/notification-provider'
+import { PromoBanner } from '@components/promo-banner'
+import type { PagePropsWithLocaleParams } from '@i18n/config'
 import { routing } from '@i18n/navigation'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { QueryProvider } from '@queries/query-provider'
 import { IS_PROD } from '@shared/constants/env'
-import { ModalProvider } from '@stores/Modal/Modal.provider'
+import { ModalProvider } from '@stores/modal/modal.provider'
 import { css, cx } from '@styled-system/css'
 import '@fortawesome/fontawesome-svg-core/styles.css'
-import '../../../styles/globals.css'
+import '@styles/globals.css'
 
 const atlata = Alata({ weight: '400', subsets: ['latin'] })
 
-type LayoutProps = PagePropsWithLocaleParams
+type LocaleParamsProps = PagePropsWithLocaleParams
+
+type RootLayoutProps = LocaleParamsProps & {
+  children: React.ReactNode
+}
 
 export async function generateMetadata({
   params
-}: LayoutProps): Promise<Metadata> {
+}: LocaleParamsProps): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale })
 
@@ -39,12 +43,7 @@ export function generateStaticParams() {
   })
 }
 
-const RootLayout = async ({
-  children,
-  params
-}: {
-  children: React.ReactNode
-} & LayoutProps) => {
+const RootLayout = async ({ children, params }: RootLayoutProps) => {
   const { locale } = await params
   const messages = await getMessages()
 

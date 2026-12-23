@@ -1,4 +1,4 @@
-export default {
+export const tools = {
   addText: 'Add a text',
   addTopBlock: 'Add padding top',
   deleteTopBlock: 'Remove padding top',

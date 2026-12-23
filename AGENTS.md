@@ -19,16 +19,16 @@ Website: [meme-studio.io](https://www.meme-studio.io)
 - **i18n:** next-intl
 - **Icons:** FontAwesome
 - **Validation:** Zod
-- **Linting:** ESLint 9 (`@viclafouch/eslint-config-viclafouch`)
-- **Formatting:** Prettier
+- **Linting:** Oxlint (`@viclafouch/oxc-config`)
+- **Formatting:** Oxfmt
 
 ## Commands
 
 ```bash
 npm run build             # Production build (Next.js)
 npm start                 # Start production server (port 8080)
-npm run lint              # TypeScript check + ESLint
-npm run lint:fix          # Auto-fix lint issues
+npm run lint              # TypeScript check + Oxlint
+npm run lint:fix          # Oxlint auto-fix, then Oxfmt
 ```
 **Never start the dev server (`npm run dev`)** — this is always done by the user.
 

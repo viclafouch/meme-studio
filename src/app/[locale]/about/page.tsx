@@ -1,7 +1,9 @@
 import React from 'react'
 import { getTranslations } from 'next-intl/server'
 import type { PagePropsWithLocaleParams } from '@i18n/config'
+// oxlint-disable-next-line import/extensions -- an MDX import resolves only with its extension
 import AboutEnMDX from '@i18n/locales/en/md/about.mdx'
+// oxlint-disable-next-line import/extensions -- an MDX import resolves only with its extension
 import AboutFrMDX from '@i18n/locales/fr/md/about.mdx'
 import { Box, Container } from '@styled-system/jsx'
 import {
@@ -14,7 +16,7 @@ type PageProps = PagePropsWithLocaleParams
 const aboutMDXByLocales = {
   [locales.fr]: AboutFrMDX,
   [locales.en]: AboutEnMDX
-} as const satisfies { [key in Locales]: React.ElementType }
+} as const satisfies Record<Locales, React.ElementType>
 
 export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
   const { locale } = await params

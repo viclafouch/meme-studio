@@ -1,4 +1,4 @@
-export default {
+export const common = {
   export: 'Exporter',
   preview: 'Prévisualiser',
   createMeme: 'Créer un Mème',

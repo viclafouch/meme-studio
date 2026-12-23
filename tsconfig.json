@@ -20,17 +20,19 @@
     "noImplicitAny": true,
     "libReplacement": false,
     "jsx": "react-jsx",
+    "types": ["node", "mdx"],
     "incremental": true,
-    "baseUrl": "./src",
     "paths": {
-      "@stores/*": ["stores/*"],
-      "@shared/*": ["shared/*"],
-      "@components/*": ["components/*"],
-      "@styles/*": ["styles/*"],
-      "@studio/*": ["modules/Studio/*"],
-      "@models/*": ["models/*"],
-      "@styled-system/*": ["../styled-system/*"],
-      "@i18n/*": ["i18n/*"]
+      "@stores/*": ["./src/stores/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@components/*": ["./src/components/*"],
+      "@styles/*": ["./styles/*"],
+      "@modules/*": ["./src/modules/*"],
+      "@studio/*": ["./src/modules/studio/*"],
+      "@queries/*": ["./src/queries/*"],
+      "@models/*": ["./src/models/*"],
+      "@styled-system/*": ["./styled-system/*"],
+      "@i18n/*": ["./src/i18n/*"]
     },
     "plugins": [
       {

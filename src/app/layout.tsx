@@ -8,7 +8,11 @@ export const metadata: Metadata = {
   }
 }
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+type RootLayoutProps = {
+  children: React.ReactNode
+}
+
+const RootLayout = ({ children }: RootLayoutProps) => {
   return children
 }
 

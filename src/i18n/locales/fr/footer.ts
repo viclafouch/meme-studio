@@ -1,4 +1,4 @@
-export default {
+export const footer = {
   about: 'À propos',
   terms: 'Termes',
   gallery: 'Gallerie',

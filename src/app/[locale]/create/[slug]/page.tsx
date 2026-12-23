@@ -2,13 +2,12 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { notFound, RedirectType } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import CreatePage from 'modules/Studio'
 import type { PagePropsWithLocaleParams } from '@i18n/config'
 import { redirect } from '@i18n/navigation'
+import { StudioPage } from '@modules/studio'
 import { getMeme, getMemes } from '@shared/api/memes'
 import { getMemeMetadata } from '@shared/helpers/meme-metadata'
 import type { Locales } from '@viclafouch/meme-studio-utilities/constants'
-import type { Meme } from '@viclafouch/meme-studio-utilities/schemas'
 import {
   getMemeIdFromSlug,
   getMemeSlug
@@ -26,7 +25,11 @@ export async function generateMetadata({
   const t = await getTranslations({ locale })
 
   const { meme, ...metadataByLocales } = await getMemeMetadata(id, locale)
-  const metadata = metadataByLocales.metadata[locale]!
+  const metadata = metadataByLocales.metadata[locale]
+
+  if (!metadata) {
+    throw new Error(`The meme ${id} has no ${locale} translation`)
+  }
 
   return {
     title: metadata.name,
@@ -64,25 +67,25 @@ export async function generateStaticParams({
   })
 }
 
-const Page = async ({
-  params
-}: PagePropsWithLocaleParams<{ params: Promise<{ slug: string }> }>) => {
+const Page = async ({ params }: PageProps) => {
   const { locale, slug } = await params
   setRequestLocale(locale)
 
   const id = getMemeIdFromSlug(slug)
 
-  let meme: Meme
+  const meme = await getMeme(id, { locale })
+
+  if (!meme) {
+    notFound()
+  }
 
   try {
-    meme = await getMeme(id, { locale })
-
     const correctSlug = getMemeSlug(meme)
 
     if (correctSlug !== slug) {
       const redirectUrl = `/create/${correctSlug}`
 
-      await redirect(
+      redirect(
         {
           locale,
           href: redirectUrl
@@ -94,7 +97,7 @@ const Page = async ({
     notFound()
   }
 
-  return <CreatePage meme={meme} textboxes={meme.textboxes} />
+  return <StudioPage meme={meme} textboxes={meme.textboxes} />
 }
 
 export default Page

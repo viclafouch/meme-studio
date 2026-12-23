@@ -1,6 +1,6 @@
 import React from 'react'
 import { getTranslations } from 'next-intl/server'
-import MemesList from '@components/MemesList'
+import { MemesList } from '@components/memes-list'
 import type { PagePropsWithLocaleParams } from '@i18n/config'
 import { getMemes } from '@shared/api/memes'
 import { css } from '@styled-system/css'

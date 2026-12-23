@@ -1,4 +1,4 @@
-export default {
+export const tools = {
   addText: 'Ajouter un texte',
   addTopBlock: 'Ajouter un rembourrage',
   deleteTopBlock: 'Retirer le rembourrage',

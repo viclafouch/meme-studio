@@ -25,7 +25,7 @@ Available in **English** and **French**.
 | i18n | [next-intl](https://next-intl.dev) |
 | Validation | [Zod](https://zod.dev) |
 | Icons | [Font Awesome](https://fontawesome.com) |
-| Linting | [ESLint](https://eslint.org) + [Prettier](https://prettier.io) |
+| Linting | [Oxlint](https://oxc.rs/docs/guide/usage/linter) + [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) |
 | Hosting | [Vercel](https://vercel.com) |
 
 ## Getting Started
