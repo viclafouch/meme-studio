@@ -41,7 +41,7 @@
     "@tanstack/eslint-plugin-query": "^5.108.9",
     "@total-typescript/ts-reset": "^0.6.1",
     "@types/mdx": "^2.0.10",
-    "@types/node": "25.5.0",
+    "@types/node": "26.6.12",
     "@types/react": "19.2.14",
     "@types/react-dom": "^19.2.3",
     "@viclafouch/oxc-config": "^3.0.0",
