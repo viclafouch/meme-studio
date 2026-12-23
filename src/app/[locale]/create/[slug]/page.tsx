@@ -21,14 +21,18 @@ export async function generateMetadata({
   params
 }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params
-  const id = getMemeIdFromSlug(slug)
-  const t = await getTranslations({ locale })
+  const meme = await getMeme(getMemeIdFromSlug(slug), { locale })
 
-  const { meme, ...metadataByLocales } = await getMemeMetadata(id, locale)
-  const metadata = metadataByLocales.metadata[locale]
+  if (!meme) {
+    notFound()
+  }
+
+  const t = await getTranslations({ locale })
+  const metadataByLocales = getMemeMetadata(meme)
+  const metadata = metadataByLocales[locale]
 
   if (!metadata) {
-    throw new Error(`The meme ${id} has no ${locale} translation`)
+    throw new Error(`The meme ${meme.id} has no ${locale} translation`)
   }
 
   return {
@@ -37,7 +41,7 @@ export async function generateMetadata({
     keywords: metadata.keywords,
     alternates: {
       canonical: metadata.url,
-      languages: Object.values(metadataByLocales.metadata).reduce<
+      languages: Object.values(metadataByLocales).reduce<
         Record<Locales, string>
       >(
         (accumulator, currentValue) => {
@@ -79,22 +83,16 @@ const Page = async ({ params }: PageProps) => {
     notFound()
   }
 
-  try {
-    const correctSlug = getMemeSlug(meme)
+  const correctSlug = getMemeSlug(meme)
 
-    if (correctSlug !== slug) {
-      const redirectUrl = `/create/${correctSlug}`
-
-      redirect(
-        {
-          locale,
-          href: redirectUrl
-        },
-        RedirectType.replace
-      )
-    }
-  } catch (error) {
-    notFound()
+  if (correctSlug !== slug) {
+    redirect(
+      {
+        locale,
+        href: `/create/${correctSlug}`
+      },
+      RedirectType.replace
+    )
   }
 
   return <StudioPage meme={meme} textboxes={meme.textboxes} />

@@ -2,7 +2,6 @@
 
 import React from 'react'
 import { Modal } from '@components/modal/modal'
-import { useIsomorphicLayoutEffect } from '@viclafouch/meme-studio-utilities/hooks'
 import { useModal } from './modal.store'
 
 export type ModalProviderProps = {
@@ -10,7 +9,6 @@ export type ModalProviderProps = {
 }
 
 export const ModalProvider = ({ children }: ModalProviderProps) => {
-  const [isDocumentAvailable, setIsDocumentAvailable] = React.useState(false)
   const {
     component: Component,
     componentProps,
@@ -35,14 +33,6 @@ export const ModalProvider = ({ children }: ModalProviderProps) => {
 
     return () => {}
   }, [closeModal, isOpen])
-
-  useIsomorphicLayoutEffect(() => {
-    setIsDocumentAvailable(true)
-  }, [])
-
-  if (!isDocumentAvailable) {
-    return null
-  }
 
   return (
     <>

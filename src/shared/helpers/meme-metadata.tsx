@@ -1,4 +1,3 @@
-import { getMeme } from '@shared/api/memes'
 import { baseURL } from '@shared/constants/env'
 import {
   type Locales,
@@ -16,22 +15,10 @@ type Metadata = {
 }
 
 type MetadataByLocale = {
-  meme: Meme
-  metadata: {
-    [locales.en]: Metadata
-  } & Partial<Record<Exclude<Locales, 'en'>, Metadata>>
-}
+  [locales.en]: Metadata
+} & Partial<Record<Exclude<Locales, 'en'>, Metadata>>
 
-export async function getMemeMetadata(
-  id: string,
-  locale: Locales
-): Promise<MetadataByLocale> {
-  const meme = await getMeme(id, { locale })
-
-  if (!meme) {
-    throw new Error(`No meme has the id ${id}`)
-  }
-
+export function getMemeMetadata(meme: Meme): MetadataByLocale {
   const slug = getMemeSlug({ name: meme.name, id: meme.id })
 
   const urlEn = new URL(baseURL)
@@ -42,7 +29,7 @@ export async function getMemeMetadata(
       const localeURL = new URL(baseURL)
       const intlSlug = getMemeSlug({ name: translation.name, id: meme.id })
       localeURL.pathname = `/${translation.locale}/create/${intlSlug}`
-      accumulator.metadata[translation.locale] = {
+      accumulator[translation.locale] = {
         name: translation.name,
         keywords: translation.keywords,
         slug: intlSlug,
@@ -53,15 +40,12 @@ export async function getMemeMetadata(
       return accumulator
     },
     {
-      meme,
-      metadata: {
-        en: {
-          name: meme.name,
-          keywords: meme.keywords,
-          slug,
-          locale: locales.en,
-          url: urlEn.toString()
-        } satisfies MetadataByLocale['metadata']['en']
+      en: {
+        name: meme.name,
+        keywords: meme.keywords,
+        slug,
+        locale: locales.en,
+        url: urlEn.toString()
       }
     }
   )
