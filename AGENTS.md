@@ -45,7 +45,6 @@ Code must always be clean and readable. Before writing any code, ask whether it 
 1. Run `pnpm lint:fix`
 2. Update the plan (`.claude/plan.md`): check off `[x]` completed items
 3. **Run `/simplify` only for significant features or multi-file changes.** Skip for small fixes (one-liner, single class change, minor tweaks). `/simplify` runs three parallel review agents (reuse, quality, efficiency) and fixes issues automatically. If the plan has changed after simplification, update the plan again.
-4. After major features or changes, proactively suggest running relevant audit agents (security, performance, dead-code, React performance, etc.)
 
 **A task is NOT complete until steps 1-2 are done.** Never say "done" or summarize changes before finishing the checklist.
 
@@ -55,4 +54,4 @@ For any UI/design task, **always use `/frontend-design`** before writing code.
 
 ## Uncertainty Rule
 
-Whenever there is any uncertainty (even a single one), use the **deep-dive** skill before writing code. Never proceed with unresolved unknowns.
+Whenever there is any uncertainty (even a single one), use `mattpocock-skills:grilling` before writing code. Never proceed with unresolved unknowns.
