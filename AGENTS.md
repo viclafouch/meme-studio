@@ -25,12 +25,12 @@ Website: [meme-studio.io](https://www.meme-studio.io)
 ## Commands
 
 ```bash
-npm run build             # Production build (Next.js)
-npm start                 # Start production server (port 8080)
-npm run lint              # TypeScript check + Oxlint
-npm run lint:fix          # Oxlint auto-fix, then Oxfmt
+pnpm build             # Production build (Next.js)
+pnpm start                 # Start production server (port 8080)
+pnpm lint              # TypeScript check + Oxlint
+pnpm lint:fix          # Oxlint auto-fix, then Oxfmt
 ```
-**Never start the dev server (`npm run dev`)** — this is always done by the user.
+**Never start the dev server (`pnpm dev`)** — this is always done by the user.
 
 See current plan: `.claude/plan.md`. It must be always up to date. **Update it immediately after each meaningful change** — not just at the end of a task. If you add a feature, fix a bug, change an approach, or add a dependency mid-task, update the plan right then. A desynchronized plan is a bug.
 
@@ -42,7 +42,7 @@ Code must always be clean and readable. Before writing any code, ask whether it 
 
 **After EVERY task that writes or modifies code, execute ALL steps IN ORDER before reporting completion to the user.**
 
-1. Run `npm run lint:fix`
+1. Run `pnpm lint:fix`
 2. Update the plan (`.claude/plan.md`): check off `[x]` completed items
 3. **Run `/simplify` only for significant features or multi-file changes.** Skip for small fixes (one-liner, single class change, minor tweaks). `/simplify` runs three parallel review agents (reuse, quality, efficiency) and fixes issues automatically. If the plan has changed after simplification, update the plan again.
 4. After major features or changes, proactively suggest running relevant audit agents (security, performance, dead-code, React performance, etc.)

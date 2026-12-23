@@ -40,6 +40,7 @@
     "@pandacss/dev": "^1.9.1",
     "@tanstack/eslint-plugin-query": "^5.108.9",
     "@total-typescript/ts-reset": "^0.6.1",
+    "@types/mdx": "^2.0.10",
     "@types/node": "25.5.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -48,5 +49,15 @@
     "oxlint": "~1.93.0",
     "oxlint-tsgolint": "^7.1.2000",
     "typescript": "5.9.3"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "26.x"
   }
 }

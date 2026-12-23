@@ -32,21 +32,21 @@ Available in **English** and **French**.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) >= 20
-- [npm](https://www.npmjs.com) >= 10
+- [Node.js](https://nodejs.org) 26
+- [pnpm](https://pnpm.io) >= 12
 
 ### Installation
 
 ```bash
 git clone https://github.com/viclafouch/meme-studio.git
 cd meme-studio
-npm install
+pnpm install
 ```
 
 ### Development
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 The app starts at [http://localhost:8080](http://localhost:8080).
@@ -54,19 +54,19 @@ The app starts at [http://localhost:8080](http://localhost:8080).
 ### Production
 
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start development server (port 8080) |
-| `npm run build` | Production build |
-| `npm start` | Start production server (port 8080) |
-| `npm run lint` | TypeScript check + ESLint |
-| `npm run lint:fix` | Auto-fix lint issues |
+| `pnpm dev` | Start development server (port 8080) |
+| `pnpm build` | Production build |
+| `pnpm start` | Start production server (port 8080) |
+| `pnpm lint` | TypeScript check + Oxlint |
+| `pnpm lint:fix` | Oxlint auto-fix, then Oxfmt |
 
 ## Project Structure
 
