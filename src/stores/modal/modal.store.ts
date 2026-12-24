@@ -66,9 +66,3 @@ export function useShowModal() {
     return state.showModal
   })
 }
-
-export function useCloseModal() {
-  return useModal((state) => {
-    return state.closeModal
-  })
-}

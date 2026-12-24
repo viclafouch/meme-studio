@@ -6,7 +6,7 @@ import { useDraggable } from '@viclafouch/meme-studio-utilities/hooks'
 import type { TextBox } from '@viclafouch/meme-studio-utilities/schemas'
 import { DraggableBox, ResizeBox, RotateBox } from './draggable.styles'
 
-export type DraggableProps = {
+type DraggableProps = {
   item: TextBox
   updateItem: (
     itemId: string,

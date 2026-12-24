@@ -3,11 +3,15 @@ import { getRequestConfig } from 'next-intl/server'
 import { routing } from './navigation'
 
 const loadMessagesByLocale = {
-  en: () => {
-    return import('./locales/en')
+  en: async () => {
+    const { en } = await import('./locales/en')
+
+    return en
   },
-  fr: () => {
-    return import('./locales/fr')
+  fr: async () => {
+    const { fr } = await import('./locales/fr')
+
+    return fr
   }
 }
 
@@ -18,7 +22,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     ? requestedLocale
     : routing.defaultLocale
 
-  const { messages } = await loadMessagesByLocale[locale]()
+  const messages = await loadMessagesByLocale[locale]()
 
   return {
     messages,

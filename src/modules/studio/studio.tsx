@@ -7,7 +7,7 @@ import { StudioBody } from '@studio/components/studio-body'
 import { Box } from '@styled-system/jsx'
 import type { Meme, TextBox } from '@viclafouch/meme-studio-utilities/schemas'
 
-export type StudioPageProps = {
+type StudioPageProps = {
   meme?: Meme | null
   textboxes?: TextBox[]
 }

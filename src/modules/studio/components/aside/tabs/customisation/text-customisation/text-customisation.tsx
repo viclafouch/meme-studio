@@ -12,7 +12,7 @@ import type { TextBox } from '@viclafouch/meme-studio-utilities/schemas'
 import { preventEmptyTextValue } from '@viclafouch/meme-studio-utilities/utils'
 import { Fieldset } from './text-customisation.styles'
 
-export type TextCustomisationProps = {
+type TextCustomisationProps = {
   textbox: TextBox
   index: number
   onUpdateTextProperties: (

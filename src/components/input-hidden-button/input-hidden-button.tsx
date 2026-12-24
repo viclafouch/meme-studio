@@ -3,10 +3,7 @@ import type { BaseButtonProps } from '@components/button'
 import { button } from '@components/button/button.styles'
 import { css, cx } from '@styled-system/css'
 
-export type InputHiddenButtonProps = Omit<
-  React.ComponentProps<'input'>,
-  'size'
-> &
+type InputHiddenButtonProps = Omit<React.ComponentProps<'input'>, 'size'> &
   BaseButtonProps
 
 export const InputHiddenButton = ({

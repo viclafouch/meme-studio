@@ -5,7 +5,7 @@ import { Link } from '@i18n/navigation'
 import { Box, Flex, Grid } from '@styled-system/jsx'
 import { Bubble } from './header.styles'
 
-export type HeaderProps = {
+type HeaderProps = {
   actions?: React.ReactNode
 }
 

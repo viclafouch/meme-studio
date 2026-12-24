@@ -5,7 +5,7 @@ import type { Meme } from '@viclafouch/meme-studio-utilities/schemas'
 import { getMemeSlug } from '@viclafouch/meme-studio-utilities/utils'
 import { MemeLink, MemeTitle } from './memes-list.styles'
 
-export type MemesListProps = {
+type MemesListProps = {
   memes: Meme[]
   className?: string
   disableHoverShowTitle?: boolean

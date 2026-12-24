@@ -1,7 +1,7 @@
 import React from 'react'
 import { type VariantsProps, Wrapper } from './tooltip.styled'
 
-export type TooltipProps = {
+type TooltipProps = {
   children: React.ReactNode
   text: string
   disabled?: boolean

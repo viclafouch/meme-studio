@@ -5,7 +5,7 @@ import { MemesList } from '@components/memes-list'
 import { styled, VStack } from '@styled-system/jsx'
 import type { Meme } from '@viclafouch/meme-studio-utilities/schemas'
 
-export type GalleryProps = {
+type GalleryProps = {
   memesPromise: Promise<Meme[]>
 }
 

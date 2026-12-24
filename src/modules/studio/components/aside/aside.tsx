@@ -19,7 +19,7 @@ import type { Meme } from '@viclafouch/meme-studio-utilities/schemas'
 import { Customisation } from './tabs/customisation'
 import { Gallery } from './tabs/gallery/gallery'
 
-export type AsideProps = {
+type AsideProps = {
   memesPromise: Promise<Meme[]>
 }
 

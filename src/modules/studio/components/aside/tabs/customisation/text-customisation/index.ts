@@ -1,4 +1,1 @@
-export {
-  TextCustomisation,
-  type TextCustomisationProps
-} from './text-customisation'
+export { TextCustomisation } from './text-customisation'

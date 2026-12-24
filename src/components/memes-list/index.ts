@@ -1,1 +1,1 @@
-export { MemesList, type MemesListProps } from './memes-list'
+export { MemesList } from './memes-list'

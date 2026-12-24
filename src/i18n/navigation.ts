@@ -8,7 +8,7 @@ export const routing = defineRouting({
   defaultLocale: 'en'
 })
 
-export const { Link, redirect, usePathname, useRouter } = createNavigation({
+export const { Link, redirect, usePathname } = createNavigation({
   locales: localesArray,
   localePrefix
 })

@@ -13,7 +13,7 @@ type NavigationProps = {
   download?: undefined
 }
 
-export type LinkButtonProps = ButtonVariants &
+type LinkButtonProps = ButtonVariants &
   Omit<LinkProps, 'download' | 'href'> &
   (DownloadProps | NavigationProps) & {
     children: React.ReactNode | null

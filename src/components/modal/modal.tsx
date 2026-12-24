@@ -2,7 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import { ModalContent, ModalOverlay, ModalRoot } from './modal.styles'
 
-export type ModalProps = {
+type ModalProps = {
   children: React.ReactNode
   isOpen: boolean
   onClose: () => void
