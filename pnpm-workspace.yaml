@@ -1,17 +1,17 @@
+strictPeerDependencies: true
+
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
 trustPolicyExclude:
   - 'chokidar@4.0.3'
+
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExcludePrune: true
-
-strictPeerDependencies: true
+minimumReleaseAgeExclude:
+  - '@viclafouch/*'
 
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
   esbuild: true
   sharp: true
-
-minimumReleaseAgeExclude:
-  - '@viclafouch/*'
