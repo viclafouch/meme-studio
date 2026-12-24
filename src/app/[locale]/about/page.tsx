@@ -1,9 +1,7 @@
 import React from 'react'
 import { getTranslations } from 'next-intl/server'
 import type { PagePropsWithLocaleParams } from '@i18n/config'
-// oxlint-disable-next-line import/extensions -- an MDX import resolves only with its extension
 import AboutEnMDX from '@i18n/locales/en/md/about.mdx'
-// oxlint-disable-next-line import/extensions -- an MDX import resolves only with its extension
 import AboutFrMDX from '@i18n/locales/fr/md/about.mdx'
 import { Box, Container } from '@styled-system/jsx'
 import {

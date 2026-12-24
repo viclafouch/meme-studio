@@ -8,13 +8,12 @@ export const defaultLocale = locales.en
 
 export const localesArray = Object.values(locales)
 
-export type PagePropsWithLocaleParams<
-  TProps extends object = Record<string, never>
-> = TProps & {
-  params: Promise<{
-    locale: Locales
-  }>
-}
+export type PagePropsWithLocaleParams<TProps extends object = object> =
+  TProps & {
+    params: Promise<{
+      locale: Locales
+    }>
+  }
 
 export const pathnames = {
   '/': '/',

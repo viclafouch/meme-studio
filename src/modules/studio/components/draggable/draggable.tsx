@@ -34,7 +34,7 @@ const Draggable = ({
       {...rootProps}
       aria-selected={isSelected}
       onClick={() => {
-        return onClick(item)
+        onClick(item)
       }}
     >
       {Object.entries(resizersPropsBySide).map(([side, sideResizerProps]) => {

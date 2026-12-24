@@ -19,15 +19,17 @@ Website: [meme-studio.io](https://www.meme-studio.io)
 - **i18n:** next-intl
 - **Icons:** FontAwesome
 - **Validation:** Zod
+- **Types:** `tsrs`, TypeScript in Rust. The `typescript` package stays because Next.js 16.2 refuses to start without it, and nothing else runs it.
 - **Linting:** Oxlint (`@viclafouch/oxc-config`)
 - **Formatting:** Oxfmt
 
 ## Commands
 
 ```bash
-pnpm build             # Production build (Next.js)
+pnpm build             # Type check, then production build (Next.js)
 pnpm start                 # Start production server (port 8080)
-pnpm lint              # TypeScript check + Oxlint
+pnpm typecheck         # Route types of Next.js, then tsrs (TypeScript in Rust)
+pnpm lint              # Oxlint
 pnpm lint:fix          # Oxlint auto-fix, then Oxfmt
 ```
 **Never start the dev server (`pnpm dev`)** — this is always done by the user.

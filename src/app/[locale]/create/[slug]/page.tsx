@@ -1,9 +1,10 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { notFound, RedirectType } from 'next/navigation'
+import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { PagePropsWithLocaleParams } from '@i18n/config'
-import { redirect } from '@i18n/navigation'
+import { redirect, routing } from '@i18n/navigation'
 import { StudioPage } from '@modules/studio'
 import { getMeme, getMemes } from '@shared/api/memes'
 import { getMemeMetadata } from '@shared/helpers/meme-metadata'
@@ -58,10 +59,17 @@ export async function generateMetadata({
   }
 }
 
+type StaticParamsProps = {
+  params: { locale: string }
+}
+
 export async function generateStaticParams({
-  params
-}: PagePropsWithLocaleParams) {
-  const { locale } = await params
+  params: { locale }
+}: StaticParamsProps) {
+  if (!hasLocale(routing.locales, locale)) {
+    return []
+  }
+
   const memes = await getMemes({ locale })
 
   return memes.map((meme) => {

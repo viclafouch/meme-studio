@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "next dev -p 8080",
     "prepare": "panda codegen",
-    "build": "next build",
+    "build": "pnpm run typecheck && next build",
     "start": "next start -p 8080",
-    "lint": "tsc --noEmit && oxlint",
+    "typecheck": "next typegen && tsrs",
+    "lint": "oxlint",
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
@@ -44,10 +45,11 @@
     "@types/node": "26.6.12",
     "@types/react": "19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@viclafouch/oxc-config": "^3.0.0",
-    "oxfmt": "~0.78.0",
-    "oxlint": "~1.93.0",
-    "oxlint-tsgolint": "^7.1.2000",
+    "@viclafouch/oxc-config": "^4.0.0",
+    "@viclafouch/tsconfig": "^1.0.0",
+    "oxfmt": "~0.84.0",
+    "oxlint": "~1.99.0",
+    "tsrs": "^7.1.0",
     "typescript": "5.9.3"
   },
   "devEngines": {

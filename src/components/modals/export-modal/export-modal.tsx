@@ -43,7 +43,7 @@ export const ExportModal = ({
     try {
       await copy(canvasBlob)
       notifySuccess('common.copied')
-    } catch (error) {
+    } catch {
       notifyError()
     }
   }
@@ -60,7 +60,7 @@ export const ExportModal = ({
       </h2>
       <div
         onContextMenu={(event: React.MouseEvent<HTMLDivElement>): void => {
-          return event.preventDefault()
+          event.preventDefault()
         }}
       >
         <Image
