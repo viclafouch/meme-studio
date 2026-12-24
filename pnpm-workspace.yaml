@@ -2,6 +2,8 @@ trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
 trustPolicyExclude:
   - 'chokidar@4.0.3'
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExcludePrune: true
 
 strictPeerDependencies: true
 
