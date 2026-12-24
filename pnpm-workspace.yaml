@@ -14,4 +14,5 @@ allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
   esbuild: true
+  lefthook: true
   sharp: true

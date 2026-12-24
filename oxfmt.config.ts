@@ -3,5 +3,5 @@ import { oxfmtConfig } from '@viclafouch/oxc-config/formatting'
 
 export default defineConfig({
   ...oxfmtConfig,
-  ignorePatterns: ['.claude/**', '**/*.md', '**/*.mdx']
+  ignorePatterns: ['**/*.md', '**/*.mdx']
 })
