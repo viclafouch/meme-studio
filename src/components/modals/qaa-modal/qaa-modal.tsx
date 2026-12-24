@@ -1,8 +1,6 @@
 import React from 'react'
 import { useLocale } from 'next-intl'
-// oxlint-disable-next-line import/extensions -- an MDX import resolves only with its extension
 import QaAEnMDX from '@i18n/locales/en/md/qaa.mdx'
-// oxlint-disable-next-line import/extensions -- an MDX import resolves only with its extension
 import QaAFrMDX from '@i18n/locales/fr/md/qaa.mdx'
 import { Container } from '@styled-system/jsx'
 import {

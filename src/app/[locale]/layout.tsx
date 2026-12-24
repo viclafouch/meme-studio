@@ -1,11 +1,11 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { Alata } from 'next/font/google'
-import { NextIntlClientProvider } from 'next-intl'
+import { notFound } from 'next/navigation'
+import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { ToastContainer } from '@components/notification-provider'
 import { PromoBanner } from '@components/promo-banner'
-import type { PagePropsWithLocaleParams } from '@i18n/config'
 import { routing } from '@i18n/navigation'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { QueryProvider } from '@queries/query-provider'
@@ -17,7 +17,9 @@ import '@styles/globals.css'
 
 const atlata = Alata({ weight: '400', subsets: ['latin'] })
 
-type LocaleParamsProps = PagePropsWithLocaleParams
+type LocaleParamsProps = {
+  params: Promise<{ locale: string }>
+}
 
 type RootLayoutProps = LocaleParamsProps & {
   children: React.ReactNode
@@ -27,6 +29,11 @@ export async function generateMetadata({
   params
 }: LocaleParamsProps): Promise<Metadata> {
   const { locale } = await params
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound()
+  }
+
   const t = await getTranslations({ locale })
 
   return {
@@ -45,6 +52,11 @@ export function generateStaticParams() {
 
 const RootLayout = async ({ children, params }: RootLayoutProps) => {
   const { locale } = await params
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound()
+  }
+
   const messages = await getMessages()
 
   return (

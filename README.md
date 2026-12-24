@@ -63,9 +63,10 @@ pnpm start
 | Command | Description |
 |---------|-------------|
 | `pnpm dev` | Start development server (port 8080) |
-| `pnpm build` | Production build |
+| `pnpm build` | Type check, then production build |
 | `pnpm start` | Start production server (port 8080) |
-| `pnpm lint` | TypeScript check + Oxlint |
+| `pnpm typecheck` | Check the types with `tsrs` |
+| `pnpm lint` | Oxlint |
 | `pnpm lint:fix` | Oxlint auto-fix, then Oxfmt |
 
 ## Project Structure
