@@ -5,7 +5,7 @@ import { css } from '@styled-system/css'
 import { Box, Center } from '@styled-system/jsx'
 import { useIsomorphicLayoutEffect } from '@viclafouch/meme-studio-utilities/hooks'
 
-export type AccordionProps = {
+type AccordionProps = {
   children: React.ReactNode
   isOpened: boolean
   title: string

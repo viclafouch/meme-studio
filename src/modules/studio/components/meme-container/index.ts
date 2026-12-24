@@ -1,1 +1,1 @@
-export { MemeContainer, type MemeContainerProps } from './meme-container'
+export { MemeContainer } from './meme-container'

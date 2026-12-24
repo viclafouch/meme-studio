@@ -4,7 +4,7 @@ import React from 'react'
 import { Modal } from '@components/modal/modal'
 import { useModal } from './modal.store'
 
-export type ModalProviderProps = {
+type ModalProviderProps = {
   children: React.ReactNode
 }
 

@@ -7,7 +7,7 @@ import { particulesBg } from '@styled-system/patterns'
 import { useMeme } from '@viclafouch/meme-studio-utilities/hooks'
 import type { Meme } from '@viclafouch/meme-studio-utilities/schemas'
 
-export type MemeContainerProps = {
+type MemeContainerProps = {
   memesPromise: Promise<Meme[]>
   children: React.ReactNode
 }

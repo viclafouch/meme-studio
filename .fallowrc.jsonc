@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "extends": "npm:@viclafouch/fallow-config",
+  // `createNextIntlPlugin` in `next.config.ts` loads it by its path, through its default export.
+  "entry": ["src/i18n/index.ts"],
+  "ignoreExports": [{ "file": "src/i18n/index.ts", "exports": ["default"] }],
+  "overrides": [
+    {
+      // The target is always `/create/` plus the slug of a meme that the API returned.
+      "files": ["src/app/\\[locale\\]/create/\\[slug\\]/page.tsx"],
+      "rules": { "nextjs-open-redirect": "off" }
+    }
+  ]
+}

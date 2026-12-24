@@ -1,4 +1,1 @@
-export {
-  InputHiddenButton,
-  type InputHiddenButtonProps
-} from './input-hidden-button'
+export { InputHiddenButton } from './input-hidden-button'

@@ -18,7 +18,7 @@ import type { Meme, TextBox } from '@viclafouch/meme-studio-utilities/schemas'
 import { preventEmptyTextValue } from '@viclafouch/meme-studio-utilities/utils'
 import { TextCustomisation } from './text-customisation'
 
-export type CustomisationProps = {
+type CustomisationProps = {
   meme: Meme
 }
 

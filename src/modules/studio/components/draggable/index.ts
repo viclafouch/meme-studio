@@ -1,1 +1,1 @@
-export { Draggable, type DraggableProps } from './draggable'
+export { Draggable } from './draggable'

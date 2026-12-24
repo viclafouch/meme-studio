@@ -8,12 +8,13 @@
     "prepare": "panda codegen",
     "build": "pnpm run typecheck && next build",
     "start": "next start -p 8080",
-    "check": "pnpm run --no-bail \"/^(typecheck|lint|format:check)$/\"",
+    "check": "pnpm run --no-bail \"/^(typecheck|lint|format:check|fallow)$/\"",
     "typecheck": "next typegen && tsrs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "fallow": "fallow && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.2.0",
@@ -46,8 +47,10 @@
     "@types/node": "26.6.12",
     "@types/react": "19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@viclafouch/fallow-config": "^1.0.1",
     "@viclafouch/oxc-config": "^4.0.0",
     "@viclafouch/tsconfig": "^1.0.0",
+    "fallow": "~4.0.0",
     "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",
     "oxlint": "~1.99.0",

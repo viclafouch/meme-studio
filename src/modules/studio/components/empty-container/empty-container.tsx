@@ -9,7 +9,7 @@ import { Center, styled } from '@styled-system/jsx'
 import { useImageLocal } from '@viclafouch/meme-studio-utilities/hooks'
 import type { Meme } from '@viclafouch/meme-studio-utilities/schemas'
 
-export type EmptyContainerProps = {
+type EmptyContainerProps = {
   memesPromise: Promise<Meme[]>
 }
 

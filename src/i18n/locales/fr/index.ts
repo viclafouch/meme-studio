@@ -9,7 +9,7 @@ import { home } from './home'
 import { qAq } from './qaq'
 import { tools } from './tools'
 
-export const messages = {
+export const fr = {
   common,
   banner,
   footer,

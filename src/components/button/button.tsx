@@ -6,7 +6,7 @@ export type BaseButtonProps = ButtonVariants & {
   startAdornment?: React.ReactNode | null
 }
 
-export type ButtonProps = BaseButtonProps & React.ComponentProps<'button'>
+type ButtonProps = BaseButtonProps & React.ComponentProps<'button'>
 
 export const Button = ({
   children,
