@@ -1,6 +1,5 @@
 import React from 'react'
-import { getTranslations } from 'next-intl/server'
-import type { PagePropsWithLocaleParams } from '@i18n/config'
+import { getLocale, getTranslations } from 'next-intl/server'
 import AboutEnMDX from '@i18n/locales/en/md/about.mdx'
 import AboutFrMDX from '@i18n/locales/fr/md/about.mdx'
 import { Box, Container } from '@styled-system/jsx'
@@ -9,16 +8,13 @@ import {
   locales
 } from '@viclafouch/meme-studio-utilities/constants'
 
-type PageProps = PagePropsWithLocaleParams
-
 const aboutMDXByLocales = {
   [locales.fr]: AboutFrMDX,
   [locales.en]: AboutEnMDX
 } as const satisfies Record<Locales, React.ElementType>
 
-export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
-  const { locale } = await params
-  const t = await getTranslations({ locale })
+export async function generateMetadata() {
+  const t = await getTranslations()
 
   return {
     title: t('about.metadataTitle'),
@@ -26,9 +22,8 @@ export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
   }
 }
 
-const Page = async ({ params }: PageProps) => {
-  const { locale } = await params
-
+const Page = async () => {
+  const locale = await getLocale()
   const MdxComponent = aboutMDXByLocales[locale]
 
   return (

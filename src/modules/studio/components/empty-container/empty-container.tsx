@@ -47,7 +47,7 @@ export const EmptyContainer = ({ memesPromise }: EmptyContainerProps) => {
           alt="Choose meme"
           width={360}
           height={308}
-          priority
+          preload
           src="/images/choose-meme.svg"
         />
         <styled.p textAlign="center" marginTop="5">

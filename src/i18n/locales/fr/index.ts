@@ -1,3 +1,4 @@
+import type { en } from '@i18n/locales/en'
 import { about } from './about'
 import { banner } from './banner'
 import { common } from './common'
@@ -20,4 +21,4 @@ export const fr = {
   home,
   create,
   createSlug
-}
+} satisfies typeof en

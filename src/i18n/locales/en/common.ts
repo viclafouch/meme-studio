@@ -35,4 +35,4 @@ export const common = {
   errors: {
     unknown: 'An unknown error has occurred.'
   }
-} as const
+}

@@ -1,12 +1,11 @@
 import React from 'react'
+import { ToastContainer } from 'react-toastify'
 import type { Metadata } from 'next'
 import { Alata } from 'next/font/google'
-import { notFound } from 'next/navigation'
-import { hasLocale, NextIntlClientProvider } from 'next-intl'
-import { getMessages, getTranslations } from 'next-intl/server'
-import { ToastContainer } from '@components/notification-provider'
+import { NextIntlClientProvider } from 'next-intl'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { PromoBanner } from '@components/promo-banner'
-import { routing } from '@i18n/navigation'
+import { routing } from '@i18n/routing'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { QueryProvider } from '@queries/query-provider'
 import { IS_PROD } from '@shared/constants/env'
@@ -17,29 +16,13 @@ import '@styles/globals.css'
 
 const atlata = Alata({ weight: '400', subsets: ['latin'] })
 
-type LocaleParamsProps = {
-  params: Promise<{ locale: string }>
-}
-
-type RootLayoutProps = LocaleParamsProps & {
-  children: React.ReactNode
-}
-
-export async function generateMetadata({
-  params
-}: LocaleParamsProps): Promise<Metadata> {
-  const { locale } = await params
-
-  if (!hasLocale(routing.locales, locale)) {
-    notFound()
-  }
-
-  const t = await getTranslations({ locale })
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations()
 
   return {
     title: {
       template: 'Meme Studio | %s',
-      default: t('common.createMeme')
+      default: `Meme Studio | ${t('common.createMeme')}`
     }
   }
 }
@@ -50,14 +33,10 @@ export function generateStaticParams() {
   })
 }
 
-const RootLayout = async ({ children, params }: RootLayoutProps) => {
-  const { locale } = await params
+type RootLayoutProps = LayoutProps<'/[locale]'>
 
-  if (!hasLocale(routing.locales, locale)) {
-    notFound()
-  }
-
-  const messages = await getMessages()
+const RootLayout = async ({ children }: RootLayoutProps) => {
+  const locale = await getLocale()
 
   return (
     <html lang={locale}>
@@ -74,13 +53,15 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
         )}
       >
         <QueryProvider>
-          <NextIntlClientProvider messages={messages} locale={locale}>
+          <NextIntlClientProvider>
             <ToastContainer
               position="bottom-left"
               draggable={false}
               theme="dark"
             />
-            <PromoBanner />
+            <React.Suspense fallback={null}>
+              <PromoBanner />
+            </React.Suspense>
             <ModalProvider>{children}</ModalProvider>
           </NextIntlClientProvider>
         </QueryProvider>

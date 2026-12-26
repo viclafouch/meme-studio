@@ -1,6 +1,5 @@
 import React from 'react'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
-import type { PagePropsWithLocaleParams } from '@i18n/config'
+import { getLocale, getTranslations } from 'next-intl/server'
 import QaAEnMDX from '@i18n/locales/en/md/qaa.mdx'
 import QaAFrMDX from '@i18n/locales/fr/md/qaa.mdx'
 import { Box, Container } from '@styled-system/jsx'
@@ -9,16 +8,13 @@ import {
   locales
 } from '@viclafouch/meme-studio-utilities/constants'
 
-type PageProps = PagePropsWithLocaleParams
-
 const qAaMDXByLocales = {
   [locales.fr]: QaAFrMDX,
   [locales.en]: QaAEnMDX
 } as const satisfies Record<Locales, React.ElementType>
 
-export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
-  const { locale } = await params
-  const t = await getTranslations({ locale })
+export async function generateMetadata() {
+  const t = await getTranslations()
 
   return {
     title: t('qAq.metadataTitle'),
@@ -26,10 +22,8 @@ export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
   }
 }
 
-const Page = async ({ params }: PageProps) => {
-  const { locale } = await params
-  setRequestLocale(locale)
-
+const Page = async () => {
+  const locale = await getLocale()
   const MdxComponent = qAaMDXByLocales[locale]
 
   return (

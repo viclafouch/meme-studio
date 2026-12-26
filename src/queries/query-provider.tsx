@@ -2,7 +2,6 @@
 
 import React from 'react'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { ReactQueryStreamedHydration } from '@tanstack/react-query-next-experimental'
 import { getQueryClient } from './index'
 
 type QueryProviderProps = {
@@ -16,8 +15,6 @@ export const QueryProvider = ({ children }: QueryProviderProps) => {
   })
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ReactQueryStreamedHydration>{children}</ReactQueryStreamedHydration>
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   )
 }

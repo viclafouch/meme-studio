@@ -1,3 +1,4 @@
+engineStrict: true
 strictPeerDependencies: true
 
 trustPolicy: no-downgrade
@@ -10,12 +11,17 @@ minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - '@viclafouch/*'
 
-allowBuilds:
-  '@parcel/watcher': false
-  '@swc/core': false
-  esbuild: true
-  lefthook: true
-  sharp: true
+permissions:
+  unused: prune
+  rules:
+    '@parcel/watcher':
+      build: false
+    '@swc/core':
+      build: false
+    esbuild:
+      build: true
+    lefthook:
+      build: true
 
 skills:
   dirs: []

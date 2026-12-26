@@ -1,17 +1,13 @@
 import React from 'react'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { MemesList } from '@components/memes-list'
-import type { PagePropsWithLocaleParams } from '@i18n/config'
 import { getMemes } from '@shared/api/memes'
 import { css } from '@styled-system/css'
 import { Box, Container, styled } from '@styled-system/jsx'
 import { particulesBg } from '@styled-system/patterns'
 
-type PageProps = PagePropsWithLocaleParams
-
-export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
-  const { locale } = await params
-  const t = await getTranslations({ locale })
+export async function generateMetadata() {
+  const t = await getTranslations()
 
   return {
     title: t('gallery.metadataTitle'),
@@ -19,8 +15,8 @@ export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
   }
 }
 
-const Page = async ({ params }: PageProps) => {
-  const { locale } = await params
+const Page = async () => {
+  const locale = await getLocale()
   const t = await getTranslations()
   const memes = await getMemes({ locale })
 

@@ -69,7 +69,7 @@ export const Canvas = () => {
         ) : null}
         <Image
           src={meme.imageUrl}
-          priority
+          preload
           unoptimized
           alt={meme.name}
           className={css({

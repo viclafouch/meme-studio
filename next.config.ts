@@ -4,9 +4,7 @@ import createMDX from '@next/mdx'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/index.ts')
 
-const withMDX = createMDX({
-  extension: /\.(md|mdx)$/u
-})
+const withMDX = createMDX()
 
 const IS_TYPECHECKED_BY_TSRS_BEFORE_BUILD = true
 
