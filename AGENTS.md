@@ -7,5 +7,3 @@ A fast meme editor, live at meme-studio.io: pick a template or import an image, 
 - **Every page is static.** A page that needs the server on each visit is a decision to bring to Victor.
 - **`typescript` stays installed** because Next.js refuses to start without it. `tsrs` checks the types.
 - **The dev server is Victor's**, already running on his side.
-
-Load `frontend-design:frontend-design` before you draw a screen.
