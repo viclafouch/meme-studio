@@ -89,4 +89,4 @@ Contributions are welcome. Feel free to open an issue or submit a pull request.
 
 ## License
 
-This project is open source. See the repository for license details.
+The code is under the [MIT license](LICENSE). The images of the memes are not: they belong to their owners.

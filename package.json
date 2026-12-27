@@ -2,6 +2,7 @@
   "name": "meme-studio",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "next dev -p 8080",
@@ -34,7 +35,7 @@
     "react-dom": "19.3.1",
     "react-toastify": "^11.2.0",
     "use-sync-external-store": "^1.7.0",
-    "zod": "^3.24.1",
+    "zod": "^3.25.76",
     "zustand": "5.1.1"
   },
   "devDependencies": {
