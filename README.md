@@ -14,20 +14,6 @@ Meme Studio is a fast, privacy-first meme creation tool. Pick from a curated gal
 
 Available in **English** and **French**.
 
-## Tech Stack
-
-| Category | Technology |
-|----------|-----------|
-| Framework | [Next.js](https://nextjs.org) (App Router, React 19) |
-| Styling | [Panda CSS](https://panda-css.com) (build-time CSS-in-JS) |
-| State | [Zustand](https://zustand.docs.pmnd.rs) + [Immer](https://immerjs.github.io/immer) |
-| Async State | [TanStack Query](https://tanstack.com/query) |
-| i18n | [next-intl](https://next-intl.dev) |
-| Validation | [Zod](https://zod.dev) |
-| Icons | [Font Awesome](https://fontawesome.com) |
-| Linting | [Oxlint](https://oxc.rs/docs/guide/usage/linter) + [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) |
-| Hosting | [Vercel](https://vercel.com) |
-
 ## Getting Started
 
 ### Prerequisites
@@ -50,38 +36,6 @@ pnpm dev
 ```
 
 The app starts at [http://localhost:8080](http://localhost:8080).
-
-### Production
-
-```bash
-pnpm build
-pnpm start
-```
-
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Start development server (port 8080) |
-| `pnpm build` | Type check, then production build |
-| `pnpm start` | Start production server (port 8080) |
-| `pnpm typecheck` | Check the types with `tsrs` |
-| `pnpm lint` | Oxlint |
-| `pnpm lint:fix` | Oxlint auto-fix, then Oxfmt |
-
-## Project Structure
-
-```
-src/
-  app/              # Next.js App Router pages
-  components/       # Shared UI components
-  modules/          # Feature modules (HomePage, Studio)
-  i18n/             # Internationalization config & locale files
-  stores/           # Zustand stores (Modal, Editor)
-  queries/          # TanStack Query client & providers
-  shared/           # Helpers, hooks, constants, API layer
-styled-system/      # Generated Panda CSS system (do not edit)
-```
 
 ## Contributing
 
