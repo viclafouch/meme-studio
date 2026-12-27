@@ -15,7 +15,7 @@
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "fallow": "fallow && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow health --css && fallow security"
+    "fallow": "fallow --skip-analyses health && fallow health --css --complexity --format compact && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -46,9 +46,9 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@viclafouch/fallow-config": "^1.1.0",
-    "@viclafouch/oxc-config": "^5.0.0",
-    "@viclafouch/tsconfig": "^1.1.0",
+    "@viclafouch/fallow-config": "^1.2.0",
+    "@viclafouch/oxc-config": "^6.1.0",
+    "@viclafouch/tsconfig": "^2.0.0",
     "fallow": "~4.0.1",
     "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",

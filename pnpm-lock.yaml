@@ -265,14 +265,14 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
       '@viclafouch/fallow-config':
-        specifier: ^1.1.0
-        version: 1.1.0(fallow@4.0.1)
+        specifier: ^1.2.0
+        version: 1.2.1(fallow@4.0.1)
       '@viclafouch/oxc-config':
-        specifier: ^5.0.0
-        version: 5.0.0(@tanstack/eslint-plugin-query@5.108.9(eslint@10.17.0)(tsrs@7.1.0)(typescript@5.9.3))(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
+        specifier: ^6.1.0
+        version: 6.1.0(@tanstack/eslint-plugin-query@5.108.9(eslint@10.17.0)(tsrs@7.1.0)(typescript@5.9.3))(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
       '@viclafouch/tsconfig':
-        specifier: ^1.1.0
-        version: 1.1.0(@types/node@26.6.12)
+        specifier: ^2.0.0
+        version: 2.0.1(@types/node@26.6.12)
       fallow:
         specifier: ~4.0.1
         version: 4.0.1
@@ -1814,8 +1814,8 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
-  '@viclafouch/fallow-config@1.1.0':
-    resolution: {integrity: sha512-dsUEzpKqhToTizEzXfxppp09gCIXICA5b7PPuxoleaH3cxgm874itDqjxNGzSpYAbKGcugkSMm8xNcI3u1ca1w==}
+  '@viclafouch/fallow-config@1.2.1':
+    resolution: {integrity: sha512-+zjYclNRMAot+px47Jmwrg72JSunpIpNANeHu+0w48v/gnlsbgc83Iygv5C5aaMVosVoTH20KhDzoRUOiInFEg==}
     engines: {node: '>=26'}
     peerDependencies:
       fallow: '>= 4.0.1'
@@ -1830,13 +1830,13 @@ packages:
       zod: ^3.24.1
       zustand: ^5.0.2
 
-  '@viclafouch/oxc-config@5.0.0':
-    resolution: {integrity: sha512-F/D+kKIiWXHhhao0sxExjv0dGAV0pDUjz0X9wvN7kYjbtEvxk99yIStj35peTZnc3An/KD2zEWEsY3DQ7mJ6qg==}
+  '@viclafouch/oxc-config@6.1.0':
+    resolution: {integrity: sha512-7WlfZOc06Z+5L3nOlvQJupNe3dxaFmD14CPGEDLrib+Q0tkGzP36QZL4l783DcfYx2EBdQaDLlRlp4a8Ot6yUw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@inlang/paraglide-js': '>= 2.29'
       '@tanstack/eslint-plugin-query': '>= 5'
-      '@tanstack/eslint-plugin-router': '>= 1.162'
+      '@tanstack/eslint-plugin-router': '>= 1.163'
       eslint-plugin-playwright: '>= 2'
       eslint-plugin-react-native: '>= 5'
       eslint-plugin-storybook: '>= 11.1'
@@ -1865,8 +1865,8 @@ packages:
       oxfmt:
         optional: true
 
-  '@viclafouch/tsconfig@1.1.0':
-    resolution: {integrity: sha512-n3oo4BHtqU2Fu/3UOe/oQurWco+iosfRW2zf9HWpEAEroqUsOKpGrNrzgXBl3FfmqOw8njPHc+2l6a2NKPjniw==}
+  '@viclafouch/tsconfig@2.0.1':
+    resolution: {integrity: sha512-m/xXjqfytuOS0U8JCQT4QAlsif7swy7r9Jwf49iusf3pyB9OBe6KeO1Gmt45aZ9rZtXgbkRMNnu3vJcM+8CbsA==}
     engines: {node: '>=26'}
     peerDependencies:
       '@types/node': '>= 26'
@@ -4382,7 +4382,7 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@viclafouch/fallow-config@1.1.0(fallow@4.0.1)':
+  '@viclafouch/fallow-config@1.2.1(fallow@4.0.1)':
     dependencies:
       fallow: 4.0.1
 
@@ -4396,7 +4396,7 @@ snapshots:
       zod: 3.25.76
       zustand: 5.1.1(@types/react@19.3.4)(immer@10.2.0)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
 
-  '@viclafouch/oxc-config@5.0.0(@tanstack/eslint-plugin-query@5.108.9(eslint@10.17.0)(tsrs@7.1.0)(typescript@5.9.3))(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
+  '@viclafouch/oxc-config@6.1.0(@tanstack/eslint-plugin-query@5.108.9(eslint@10.17.0)(tsrs@7.1.0)(typescript@5.9.3))(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
     dependencies:
       '@oxlint/plugins': 1.99.0
       oxlint: 1.99.0
@@ -4406,7 +4406,7 @@ snapshots:
       '@tanstack/eslint-plugin-query': 5.108.9(eslint@10.17.0)(tsrs@7.1.0)(typescript@5.9.3)
       oxfmt: 0.84.0
 
-  '@viclafouch/tsconfig@1.1.0(@types/node@26.6.12)':
+  '@viclafouch/tsconfig@2.0.1(@types/node@26.6.12)':
     optionalDependencies:
       '@types/node': 26.6.12
 
