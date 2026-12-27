@@ -1,0 +1,21 @@
+url: http://localhost:8080/
+pages:
+  - http://localhost:8080/en
+  - http://localhost:8080/en/gallery
+  - http://localhost:8080/en/about
+  - http://localhost:8080/en/qa
+  - http://localhost:8080/fr
+  - http://localhost:8080/fr/gallery
+  - http://localhost:8080/fr/about
+  - http://localhost:8080/fr/qa
+options:
+  canonicalOrigin: https://www.meme-studio.io
+skipChecks:
+  # The gallery indexes the templates: llms.txt leads to it.
+  - llms-txt-coverage
+  # A `<link rel="describedby">` names llms.txt, with no text hidden from people.
+  - llms-txt-directive-html
+  # The menu of a page comes before its content.
+  - content-start-position
+  # What the host answers, not the build.
+  - cache-header-hygiene

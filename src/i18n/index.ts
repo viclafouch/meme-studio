@@ -18,8 +18,8 @@ const loadMessagesByLocale = {
 }
 
 // oxlint-disable-next-line import/no-default-export -- next-intl loads the request config through the default export
-export default getRequestConfig(async () => {
-  const locale = await getRootLocale()
+export default getRequestConfig(async (request) => {
+  const locale = request.locale ?? (await getRootLocale())
 
   if (!hasLocale(routing.locales, locale)) {
     notFound()

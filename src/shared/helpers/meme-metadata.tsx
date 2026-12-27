@@ -50,3 +50,14 @@ export function getMemeMetadata(meme: Meme): MetadataByLocale {
     }
   )
 }
+
+export const buildTemplateLanguageUrls = (metadata: MetadataByLocale) => {
+  const translations = Object.values(metadata).map(({ locale, url }) => {
+    return [locale, url] as const
+  })
+
+  return {
+    ...Object.fromEntries(translations),
+    'x-default': metadata[locales.en].url
+  }
+}
