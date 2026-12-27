@@ -4,6 +4,9 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "imports": {
+    "#shared/*": "./src/shared/*.ts"
+  },
   "scripts": {
     "dev": "next dev -p 8080",
     "prepare": "panda codegen && next typegen",
@@ -15,7 +18,7 @@
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "check:agents": "afdocs check --format json | jq --exit-status '[.results[] | select(.status | IN(\"pass\", \"skip\") | not)] | if . == [] then \"Every check passes\" else halt_error(1) end'",
+    "check:agents": "afdocs check --urls \"$(node scripts/list-markdown-pages.ts)\" --format json | jq --exit-status '[.results[] | select(.status | IN(\"pass\", \"skip\") | not)] | if . == [] then \"Every check passes\" else halt_error(1) end'",
     "fallow": "fallow --skip-analyses health && fallow health --css --complexity --format compact && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security"
   },
   "dependencies": {
