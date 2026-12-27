@@ -3,6 +3,7 @@
   "compilerOptions": {
     "types": ["node", "mdx"],
     "paths": {
+      "@next-types/*": ["./.next/types/*"],
       "@stores/*": ["./src/stores/*"],
       "@shared/*": ["./src/shared/*"],
       "@components/*": ["./src/components/*"],
