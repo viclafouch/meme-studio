@@ -7,8 +7,10 @@ import { redirect } from '@i18n/navigation'
 import { routing } from '@i18n/routing'
 import { StudioPage } from '@modules/studio'
 import { getMeme, getMemes } from '@shared/api/memes'
-import { getMemeMetadata } from '@shared/helpers/meme-metadata'
-import type { Locales } from '@viclafouch/meme-studio-utilities/constants'
+import {
+  buildTemplateLanguageUrls,
+  getMemeMetadata
+} from '@shared/helpers/meme-metadata'
 import {
   getMemeIdFromSlug,
   getMemeSlug
@@ -21,7 +23,7 @@ export async function generateMetadata({
 }: MemePageProps): Promise<Metadata> {
   const { slug } = await params
   const locale = await getLocale()
-  const meme = await getMeme(getMemeIdFromSlug(slug), { locale })
+  const meme = await getMeme(getMemeIdFromSlug(slug), { locale: 'en' })
 
   if (!meme) {
     notFound()
@@ -41,19 +43,7 @@ export async function generateMetadata({
     keywords: metadata.keywords,
     alternates: {
       canonical: metadata.url,
-      languages: Object.values(metadataByLocales).reduce<
-        Record<Locales, string>
-      >(
-        (accumulator, currentValue) => {
-          accumulator[currentValue.locale] = currentValue.url
-
-          return accumulator
-        },
-        {
-          fr: '',
-          en: ''
-        }
-      )
+      languages: buildTemplateLanguageUrls(metadataByLocales)
     }
   }
 }

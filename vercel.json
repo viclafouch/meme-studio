@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/(?:en|fr)(?:/(?:gallery|about|qa))?",
+      "transforms": [
+        {
+          "type": "response.headers",
+          "op": "append",
+          "target": { "key": "vary" },
+          "args": "Accept"
+        }
+      ],
+      "continue": true
+    }
+  ]
+}

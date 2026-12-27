@@ -5,6 +5,7 @@ import { LinkButton } from '@components/link-button'
 import { LocaleSelector } from '@components/locale-selector'
 import { MemesList } from '@components/memes-list'
 import { getMemes } from '@shared/api/memes'
+import { WEBSITE_JSON_LD } from '@shared/helpers/website-json-ld'
 import { css } from '@styled-system/css'
 import { Box, Center, Container, VStack } from '@styled-system/jsx'
 import { particulesBg } from '@styled-system/patterns'
@@ -19,6 +20,7 @@ export const HomePage = async () => {
 
   return (
     <VStack h="100vh" bgColor="secondary" className={particulesBg()}>
+      <script type="application/ld+json">{WEBSITE_JSON_LD}</script>
       <Box position="absolute" right={30} top={30}>
         <LocaleSelector />
       </Box>

@@ -1,36 +1,35 @@
 import type { MetadataRoute } from 'next'
+import { routing } from '@i18n/routing'
 import { getMemes } from '@shared/api/memes'
-import { baseURL } from '@shared/constants/env'
-import { getMemeSlug } from '@viclafouch/meme-studio-utilities/utils'
+import { STATIC_PATHNAMES } from '@shared/constants/pages'
+import {
+  buildTemplateLanguageUrls,
+  getMemeMetadata
+} from '@shared/helpers/meme-metadata'
+import { buildLanguageUrls, buildPageUrl } from '@shared/helpers/page-url'
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   const memes = await getMemes({ locale: 'en' })
 
-  return memes
-    .flatMap((meme) => {
-      return [
-        {
-          slug: getMemeSlug(meme),
-          locale: 'en'
-        },
-        ...meme.translations.map((translation) => {
-          return {
-            slug: getMemeSlug({ name: translation.name, id: meme.id }),
-            locale: translation.locale
-          }
-        })
-      ]
-    })
-    .map((params) => {
-      const url = new URL(baseURL)
-
-      url.pathname = `/${params.locale}/create/${params.slug}`
-
+  const pages = STATIC_PATHNAMES.flatMap((pathname) => {
+    return routing.locales.map((locale) => {
       return {
-        url: url.toString(),
-        lastModified: new Date(),
-        changeFrequency: 'daily',
-        priority: 0.7
+        url: buildPageUrl({ locale, pathname }),
+        alternates: { languages: buildLanguageUrls(pathname) }
       }
     })
+  })
+
+  const templates = memes.flatMap((meme) => {
+    const metadata = getMemeMetadata(meme)
+    const languages = buildTemplateLanguageUrls(metadata)
+
+    return Object.values(metadata).map(({ url }) => {
+      return { url, alternates: { languages } }
+    })
+  })
+
+  return [...pages, ...templates]
 }
+
+export default sitemap

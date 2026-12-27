@@ -2,16 +2,19 @@ import React from 'react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { MemesList } from '@components/memes-list'
 import { getMemes } from '@shared/api/memes'
+import { buildPageAlternates } from '@shared/helpers/page-url'
 import { css } from '@styled-system/css'
 import { Box, Container, styled } from '@styled-system/jsx'
 import { particulesBg } from '@styled-system/patterns'
 
 export async function generateMetadata() {
+  const locale = await getLocale()
   const t = await getTranslations()
 
   return {
     title: t('gallery.metadataTitle'),
-    description: t('gallery.metadataDescription')
+    description: t('gallery.metadataDescription'),
+    alternates: buildPageAlternates({ locale, pathname: '/gallery' })
   }
 }
 
@@ -27,10 +30,7 @@ const Page = async () => {
           <styled.h1 fontSize="xx-large" mb={3} textAlign="center">
             {t('gallery.metadataTitle')}
           </styled.h1>
-          <styled.p>
-            Blank customizable templates of the most popular trending and latest
-            memes. Over 1 million templates, updated continously.
-          </styled.p>
+          <styled.p>{t('gallery.intro')}</styled.p>
         </Box>
         <MemesList
           className={css({

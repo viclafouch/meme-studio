@@ -15,6 +15,7 @@
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "check:agents": "afdocs check --format json | jq --exit-status '[.results[] | select(.status | IN(\"pass\", \"skip\") | not)] | if . == [] then \"Every check passes\" else halt_error(1) end'",
     "fallow": "fallow --skip-analyses health && fallow health --css --complexity --format compact && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
     "@next/mdx": "^16.5.3",
     "@next/third-parties": "^16.5.3",
     "@tanstack/react-query": "^5.108.9",
+    "@vercel/agent-readability": "^0.7.0",
     "@viclafouch/meme-studio-utilities": "2.0.0",
     "immer": "10.2.0",
     "next": "16.5.3",
@@ -49,10 +51,12 @@
     "@viclafouch/fallow-config": "^1.2.0",
     "@viclafouch/oxc-config": "^6.1.0",
     "@viclafouch/tsconfig": "^2.0.0",
+    "afdocs": "^0.24.0",
     "fallow": "~4.0.1",
     "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",
     "oxlint": "~1.99.0",
+    "schema-dts": "^2.1.0",
     "tsrs": "^7.1.0",
     "typescript": "5.9.3"
   },

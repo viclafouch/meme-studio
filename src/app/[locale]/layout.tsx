@@ -9,6 +9,7 @@ import { routing } from '@i18n/routing'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { QueryProvider } from '@queries/query-provider'
 import { IS_PROD } from '@shared/constants/env'
+import { LLMS_PATHNAME } from '@shared/constants/pages'
 import { ModalProvider } from '@stores/modal/modal.provider'
 import { css, cx } from '@styled-system/css'
 import '@fortawesome/fontawesome-svg-core/styles.css'
@@ -40,6 +41,9 @@ const RootLayout = async ({ children }: RootLayoutProps) => {
 
   return (
     <html lang={locale}>
+      <head>
+        <link rel="describedby" type="text/plain" href={LLMS_PATHNAME} />
+      </head>
       <body
         className={cx(
           atlata.className,

@@ -2,6 +2,7 @@ import React from 'react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import AboutEnMDX from '@i18n/locales/en/md/about.mdx'
 import AboutFrMDX from '@i18n/locales/fr/md/about.mdx'
+import { buildPageAlternates } from '@shared/helpers/page-url'
 import { Box, Container } from '@styled-system/jsx'
 import {
   type Locales,
@@ -14,11 +15,13 @@ const aboutMDXByLocales = {
 } as const satisfies Record<Locales, React.ElementType>
 
 export async function generateMetadata() {
+  const locale = await getLocale()
   const t = await getTranslations()
 
   return {
     title: t('about.metadataTitle'),
-    description: t('about.metadataDescription')
+    description: t('about.metadataDescription'),
+    alternates: buildPageAlternates({ locale, pathname: '/about' })
   }
 }
 
