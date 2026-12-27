@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev -p 8080",
     "prepare": "panda codegen && next typegen",
-    "build": "pnpm run typecheck && next build",
+    "build": "panda codegen && pnpm run typecheck && next build",
     "start": "next start -p 8080",
     "check": "pnpm run --no-bail \"/^(typecheck|lint|format:check|fallow)$/\"",
     "typecheck": "next typegen && tsrs",
