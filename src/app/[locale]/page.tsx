@@ -1,28 +1,18 @@
-import React from 'react'
 import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
-import type { PagePropsWithLocaleParams } from '@i18n/config'
+import { getTranslations } from 'next-intl/server'
 import { HomePage } from '@modules/home-page'
 
-export async function generateMetadata({
-  params
-}: PagePropsWithLocaleParams): Promise<Metadata> {
-  const { locale } = await params
-  const t = await getTranslations({ locale })
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations()
 
   return {
-    title: t('home.metadataTitle'),
+    title: { absolute: `Meme Studio | ${t('home.metadataTitle')}` },
     description: t('home.metadataDescription')
   }
 }
 
-type PageProps = PagePropsWithLocaleParams
-
-const Page = async ({ params }: PageProps) => {
-  const { locale } = await params
-  setRequestLocale(locale)
-
-  return <HomePage locale={locale} />
+const Page = () => {
+  return <HomePage />
 }
 
 export default Page

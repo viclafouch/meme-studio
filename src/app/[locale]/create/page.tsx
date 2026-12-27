@@ -1,13 +1,9 @@
 import React from 'react'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
-import type { PagePropsWithLocaleParams } from '@i18n/config'
+import { getTranslations } from 'next-intl/server'
 import { StudioPage } from '@modules/studio'
 
-type PageProps = PagePropsWithLocaleParams
-
-export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
-  const { locale } = await params
-  const t = await getTranslations({ locale })
+export async function generateMetadata() {
+  const t = await getTranslations()
 
   return {
     title: t('create.metadataTitle'),
@@ -15,10 +11,7 @@ export async function generateMetadata({ params }: PagePropsWithLocaleParams) {
   }
 }
 
-const Page = async ({ params }: PageProps) => {
-  const { locale } = await params
-  setRequestLocale(locale)
-
+const Page = () => {
   return <StudioPage />
 }
 

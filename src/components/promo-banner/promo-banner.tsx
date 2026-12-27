@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import ReactDOM from 'react-dom'
 import { useTranslations } from 'next-intl'
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -8,7 +9,6 @@ import { css } from '@styled-system/css'
 import { Flex } from '@styled-system/jsx'
 
 const STORAGE_KEY = 'promo-banner-dismissed-v1'
-const DISMISS_EVENT = 'promo-banner-dismiss'
 
 const containerStyles = css({
   position: 'relative',
@@ -76,34 +76,17 @@ const closeButtonStyles = css({
   }
 })
 
-const subscribeToDismiss = (onDismiss: () => void) => {
-  window.addEventListener(DISMISS_EVENT, onDismiss)
-
-  return () => {
-    window.removeEventListener(DISMISS_EVENT, onDismiss)
-  }
-}
-
-const getIsDismissed = () => {
-  return Boolean(localStorage.getItem(STORAGE_KEY))
-}
-
-const getIsDismissedOnServer = () => {
-  return true
-}
-
-const handleDismiss = () => {
-  localStorage.setItem(STORAGE_KEY, '1')
-  window.dispatchEvent(new Event(DISMISS_EVENT))
-}
-
 export const PromoBanner = () => {
-  const isDismissed = React.useSyncExternalStore(
-    subscribeToDismiss,
-    getIsDismissed,
-    getIsDismissedOnServer
-  )
+  React.use(ReactDOM.browser('The dismissal lives in localStorage.'))
+  const [isDismissed, setIsDismissed] = React.useState(() => {
+    return Boolean(localStorage.getItem(STORAGE_KEY))
+  })
   const t = useTranslations('banner')
+
+  const handleDismiss = () => {
+    localStorage.setItem(STORAGE_KEY, '1')
+    setIsDismissed(true)
+  }
 
   if (isDismissed) {
     return null

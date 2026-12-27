@@ -19,7 +19,7 @@ Website: [meme-studio.io](https://www.meme-studio.io)
 - **i18n:** next-intl
 - **Icons:** FontAwesome
 - **Validation:** Zod
-- **Types:** `tsrs`, TypeScript in Rust. The `typescript` package stays because Next.js 16.2 refuses to start without it, and nothing else runs it.
+- **Types:** `tsrs`, TypeScript in Rust. The `typescript` package stays because Next.js refuses to start without it, and nothing else runs it.
 - **Linting:** Oxlint (`@viclafouch/oxc-config`)
 - **Formatting:** Oxfmt
 

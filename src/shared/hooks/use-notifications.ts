@@ -1,4 +1,4 @@
-import { toast, type ToastOptions } from 'react-toastify'
+import { toast } from 'react-toastify'
 import { useTranslations } from 'next-intl'
 
 export const useNotifications = () => {
@@ -6,8 +6,8 @@ export const useNotifications = () => {
 
   type TextKey = Parameters<typeof t>[0]
 
-  const notifyError = (text?: TextKey) => {
-    toast(text || t('common.errors.unknown'), {
+  const notifyError = () => {
+    toast(t('common.errors.unknown'), {
       type: 'error'
     })
   }
@@ -20,9 +20,6 @@ export const useNotifications = () => {
 
   return {
     notifyError,
-    notifySuccess,
-    notify: (text: TextKey, options: ToastOptions) => {
-      return toast(text, options)
-    }
+    notifySuccess
   }
 }

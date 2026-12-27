@@ -1,5 +1,4 @@
 export const common = {
-  export: 'Exporter',
   preview: 'Prévisualiser',
   createMeme: 'Créer un Mème',
   fullSize: 'Taille réelle :',
@@ -36,4 +35,4 @@ export const common = {
   errors: {
     unknown: 'Une erreur inconnue est survenue'
   }
-} as const
+}

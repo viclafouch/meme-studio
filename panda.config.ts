@@ -22,9 +22,7 @@ export default defineConfig({
   globalCss,
   preflight: true,
 
-  include: ['./src/**/*.{js,jsx,ts,tsx}', './pages/**/*.{js,jsx,ts,tsx}'],
-
-  exclude: [],
+  include: ['./src/**/*.{js,jsx,ts,tsx}'],
 
   jsxFramework: 'react',
 
@@ -102,7 +100,5 @@ export default defineConfig({
         }
       }
     }
-  },
-
-  outdir: 'styled-system'
+  }
 })

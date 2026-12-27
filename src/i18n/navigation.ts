@@ -1,16 +1,7 @@
 import type React from 'react'
 import { createNavigation } from 'next-intl/navigation'
-import { defineRouting } from 'next-intl/routing'
-import { localePrefix, localesArray } from './config'
+import { routing } from './routing'
 
-export const routing = defineRouting({
-  locales: ['en', 'fr'],
-  defaultLocale: 'en'
-})
-
-export const { Link, redirect, usePathname } = createNavigation({
-  locales: localesArray,
-  localePrefix
-})
+export const { Link, redirect, usePathname } = createNavigation(routing)
 
 export type LinkProps = React.ComponentProps<typeof Link>

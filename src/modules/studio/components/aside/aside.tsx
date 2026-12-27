@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ErrorBoundary } from 'react-error-boundary'
+import { catchError } from 'next/error'
 import { useTranslations } from 'next-intl'
 import {
   faCircleExclamation,
@@ -22,6 +22,18 @@ import { Gallery } from './tabs/gallery/gallery'
 type AsideProps = {
   memesPromise: Promise<Meme[]>
 }
+
+const GalleryErrorBoundary = catchError(() => {
+  return (
+    <VStack textAlign="center" pt={5}>
+      <FontAwesomeIcon
+        className={css({ fontSize: 30 })}
+        icon={faCircleExclamation}
+      />
+      Something went wrong
+    </VStack>
+  )
+})
 
 export const Aside = ({ memesPromise }: AsideProps) => {
   const t = useTranslations()
@@ -64,21 +76,11 @@ export const Aside = ({ memesPromise }: AsideProps) => {
         </TabButton>
       </styled.header>
       {currentTab === 'gallery' ? (
-        <ErrorBoundary
-          fallback={
-            <VStack textAlign="center" pt={5}>
-              <FontAwesomeIcon
-                className={css({ fontSize: 30 })}
-                icon={faCircleExclamation}
-              />
-              Something went wrong
-            </VStack>
-          }
-        >
+        <GalleryErrorBoundary>
           <React.Suspense fallback={<GallerySuspend />}>
             <Gallery memesPromise={memesPromise} />
           </React.Suspense>
-        </ErrorBoundary>
+        </GalleryErrorBoundary>
       ) : (
         <>{meme ? <Customisation meme={meme} /> : <EmptyCustom />}</>
       )}

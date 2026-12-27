@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { Footer } from '@components/footer'
 import { LinkButton } from '@components/link-button'
 import { LocaleSelector } from '@components/locale-selector'
@@ -8,15 +8,11 @@ import { getMemes } from '@shared/api/memes'
 import { css } from '@styled-system/css'
 import { Box, Center, Container, VStack } from '@styled-system/jsx'
 import { particulesBg } from '@styled-system/patterns'
-import type { Locales } from '@viclafouch/meme-studio-utilities/constants'
 
 const FEATURED_MEMES_COUNT = 3
 
-type HomePageProps = {
-  locale: Locales
-}
-
-export const HomePage = async ({ locale }: HomePageProps) => {
+export const HomePage = async () => {
+  const locale = await getLocale()
   const memes = await getMemes({ locale })
   const memesSliced = memes.slice(0, FEATURED_MEMES_COUNT)
   const t = await getTranslations()
@@ -31,7 +27,7 @@ export const HomePage = async ({ locale }: HomePageProps) => {
           alt="Meme Studio logo"
           width={350}
           height={67}
-          priority
+          preload
           src="/images/logo-meme-studio-dark.png"
         />
         <Container maxW="2xl">

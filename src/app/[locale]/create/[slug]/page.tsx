@@ -2,9 +2,9 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { notFound, RedirectType } from 'next/navigation'
 import { hasLocale } from 'next-intl'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
-import type { PagePropsWithLocaleParams } from '@i18n/config'
-import { redirect, routing } from '@i18n/navigation'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { redirect } from '@i18n/navigation'
+import { routing } from '@i18n/routing'
 import { StudioPage } from '@modules/studio'
 import { getMeme, getMemes } from '@shared/api/memes'
 import { getMemeMetadata } from '@shared/helpers/meme-metadata'
@@ -14,21 +14,20 @@ import {
   getMemeSlug
 } from '@viclafouch/meme-studio-utilities/utils'
 
-type PageProps = PagePropsWithLocaleParams<{
-  params: Promise<{ slug: string }>
-}>
+type MemePageProps = PageProps<'/[locale]/create/[slug]'>
 
 export async function generateMetadata({
   params
-}: PageProps): Promise<Metadata> {
-  const { locale, slug } = await params
+}: MemePageProps): Promise<Metadata> {
+  const { slug } = await params
+  const locale = await getLocale()
   const meme = await getMeme(getMemeIdFromSlug(slug), { locale })
 
   if (!meme) {
     notFound()
   }
 
-  const t = await getTranslations({ locale })
+  const t = await getTranslations()
   const metadataByLocales = getMemeMetadata(meme)
   const metadata = metadataByLocales[locale]
 
@@ -79,10 +78,9 @@ export async function generateStaticParams({
   })
 }
 
-const Page = async ({ params }: PageProps) => {
-  const { locale, slug } = await params
-  setRequestLocale(locale)
-
+const MemePage = async ({ params }: MemePageProps) => {
+  const { slug } = await params
+  const locale = await getLocale()
   const id = getMemeIdFromSlug(slug)
 
   const meme = await getMeme(id, { locale })
@@ -106,4 +104,4 @@ const Page = async ({ params }: PageProps) => {
   return <StudioPage meme={meme} textboxes={meme.textboxes} />
 }
 
-export default Page
+export default MemePage

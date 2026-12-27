@@ -44,7 +44,7 @@ export const Header = ({ actions = null }: HeaderProps) => {
             width={250}
             height={48}
             style={{ width: 'auto', height: 'auto', maxHeight: '100%' }}
-            priority
+            preload
             src="/images/logo-meme-studio-dark.png"
           />
         </Link>

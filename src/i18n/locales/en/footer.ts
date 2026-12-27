@@ -4,4 +4,4 @@ export const footer = {
   gallery: 'Gallery',
   qaa: 'Q&A',
   github: 'Github'
-} as const
+}

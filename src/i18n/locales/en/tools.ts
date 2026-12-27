@@ -9,4 +9,4 @@ export const tools = {
   exportMeme: 'Export meme',
   goToCustomization: 'Custom texts',
   goToGallery: 'Discover memes'
-} as const
+}
