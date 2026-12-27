@@ -23,5 +23,7 @@
 - [x] Read the dismissal of the promo banner with `browser()` of React DOM
 - [x] Build in CI
 - [ ] Fail the build when a page of `[locale]` stops being static (`export const dynamic = 'error'` in `src/app/[locale]/layout.tsx`), once Oxlint accepts the export
+- [x] Patch every vulnerable package that has a fix in its major
+- [ ] Move to Zod 4: the last two open alerts need 4.6.6
 
 React Compiler was tried and left out: 9 kB more JavaScript in the studio, about 20% more script time while typing, no faster drag.
