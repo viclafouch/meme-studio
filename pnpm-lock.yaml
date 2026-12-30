@@ -268,8 +268,8 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
       '@viclafouch/fallow-config':
-        specifier: ^1.2.0
-        version: 1.2.1(fallow@4.0.1)
+        specifier: ^1.3.0
+        version: 1.3.0(fallow@4.0.1)
       '@viclafouch/oxc-config':
         specifier: ^6.1.0
         version: 6.1.0(@tanstack/eslint-plugin-query@5.108.9(eslint@10.17.0)(tsrs@7.1.0)(typescript@5.9.3))(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
@@ -1845,8 +1845,8 @@ packages:
       next:
         optional: true
 
-  '@viclafouch/fallow-config@1.2.1':
-    resolution: {integrity: sha512-+zjYclNRMAot+px47Jmwrg72JSunpIpNANeHu+0w48v/gnlsbgc83Iygv5C5aaMVosVoTH20KhDzoRUOiInFEg==}
+  '@viclafouch/fallow-config@1.3.0':
+    resolution: {integrity: sha512-ysIq2Oc8dg+c+vlzj1kUBub3bTCmO+IfWSMuk6+MQnReT6Ex2WMR/yQXLcHSShf0QmC3ZMgKyDS7bByJpdfWSw==}
     engines: {node: '>=26'}
     peerDependencies:
       fallow: '>= 4.0.1'
@@ -4496,7 +4496,7 @@ snapshots:
     optionalDependencies:
       next: 16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@viclafouch/fallow-config@1.2.1(fallow@4.0.1)':
+  '@viclafouch/fallow-config@1.3.0(fallow@4.0.1)':
     dependencies:
       fallow: 4.0.1
 
